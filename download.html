@@ -55,10 +55,10 @@
 <body>
   <main class="card">
     <h1>Get DealTracker</h1>
-    <p id="msg">Choose your store. We’ll try to open the right one automatically.</p>
-    <a class="btn" id="desktop" hidden href="https://diriteproperty.github.io/dealtracker-legal/desktop/">Continue on this computer</a>
+    <p id="msg">Get the iPhone app, the Android app, or use the website.</p>
     <a class="btn" id="ios" href="https://apps.apple.com/app/id6783512014">Download on the App Store</a>
     <a class="btn secondary" id="android" href="https://play.google.com/store/apps/details?id=com.mydeal.app">Get it on Google Play</a>
+    <a class="btn secondary" id="desktop" href="https://depositdealtracker.com/">Open the website</a>
     <div class="soon" id="galaxy" aria-disabled="true">Samsung Galaxy Store — coming soon</div>
     <p class="muted">Buyer-first deal &amp; deposit tracker by DIRITEPROPERTY INC.</p>
   </main>
@@ -74,8 +74,8 @@
 
       function via() {
         var q = location.search || "";
-        if (/[?&](gclid|gbraid|wbraid|gad_source)=/i.test(q)) return "ads";
-        if (/google\./i.test(document.referrer || "")) return "ads";
+        if (/[?&](gclid|gbraid|wbraid|gad_source|fbclid)=/i.test(q)) return "ads";
+        if (/google\.|facebook\.|instagram\./i.test(document.referrer || "")) return "ads";
         return "direct";
       }
 
@@ -102,6 +102,9 @@
       document.getElementById("android").addEventListener("click", function () {
         track("store", "android");
       });
+      document.getElementById("desktop").addEventListener("click", function () {
+        track("store", "other");
+      });
 
       if (isAndroid) {
         msg.textContent = "Opening Google Play…";
@@ -110,8 +113,9 @@
         msg.textContent = "Opening the App Store…";
         window.location.replace(apple);
       } else {
-        msg.textContent = "This computer does not open an app store. If you already created your account on your phone, continue here. The store buttons are for a phone.";
-        document.getElementById("desktop").hidden = false;
+        msg.textContent = "Open DealTracker on this computer, or get the phone app.";
+        document.getElementById("desktop").className = "btn";
+        document.getElementById("ios").className = "btn secondary";
       }
     })();
   </script>
