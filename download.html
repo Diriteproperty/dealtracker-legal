@@ -67,8 +67,6 @@
       var ua = navigator.userAgent || "";
       var isAndroid = /Android/i.test(ua);
       var isIOS = /iPhone|iPad|iPod/i.test(ua);
-      var apple = "https://apps.apple.com/app/id6783512014";
-      var play = "https://play.google.com/store/apps/details?id=com.mydeal.app";
       var msg = document.getElementById("msg");
       var platform = isAndroid ? "android" : isIOS ? "ios" : "other";
 
@@ -107,11 +105,11 @@
       });
 
       if (isAndroid) {
-        msg.textContent = "Opening Google Play…";
-        window.location.replace(play);
+        msg.textContent = "Tap Get it on Google Play.";
+        document.getElementById("android").className = "btn";
+        document.getElementById("ios").className = "btn secondary";
       } else if (isIOS) {
-        msg.textContent = "Opening the App Store…";
-        window.location.replace(apple);
+        msg.textContent = "Tap Download on the App Store.";
       } else {
         msg.textContent = "Open DealTracker on this computer, or get the phone app.";
         document.getElementById("desktop").className = "btn";
