@@ -102,12 +102,19 @@
         } catch (e) {}
       }
 
+      function reportStoreClick() {
+        if (typeof gtag !== "function") return;
+        gtag("event", "conversion", { send_to: "AW-18484731207/ZgCaCL7Rs8MdEMe6mu5E" });
+      }
+
       track("visit", platform);
       document.getElementById("ios").addEventListener("click", function () {
         track("store", "ios");
+        reportStoreClick();
       });
       document.getElementById("android").addEventListener("click", function () {
         track("store", "android");
+        reportStoreClick();
       });
       document.getElementById("desktop").addEventListener("click", function () {
         track("store", "other");
