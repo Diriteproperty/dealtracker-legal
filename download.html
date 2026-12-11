@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    (function () {
+      var ua = navigator.userAgent || "";
+      var touchMac = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || touchMac;
+      if (isAndroid) location.replace("https://play.google.com/store/apps/details?id=com.mydeal.app");
+      else if (isIOS) location.replace("https://apps.apple.com/app/id6783512014");
+    })();
+  </script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18484731207"></script>
   <script>
@@ -75,7 +85,7 @@
     (function () {
       var ua = navigator.userAgent || "";
       var isAndroid = /Android/i.test(ua);
-      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       var apple = "https://apps.apple.com/app/id6783512014";
       var play = "https://play.google.com/store/apps/details?id=com.mydeal.app";
       var msg = document.getElementById("msg");
